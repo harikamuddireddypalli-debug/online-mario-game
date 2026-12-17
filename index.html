@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Adventure — Platform Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">★</span> SUPER ADVENTURE</div>
+      <div class="hud">
+        <div><small>SCORE</small><strong id="score">000000</strong></div>
+        <div><small>COINS</small><strong id="coins">0</strong></div>
+        <div><small>LIVES</small><strong id="lives">3</strong></div>
+        <div><small>LEVEL</small><strong id="level">1</strong></div>
+      </div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">🔊</button>
+    </header>
+
+    <section class="game-frame">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Platform game"></canvas>
+
+      <div id="homeScreen" class="screen">
+        <div class="panel">
+          <div class="eyebrow">A CLASSIC PLATFORM ADVENTURE</div>
+          <h1>SUPER<br><span>ADVENTURE</span></h1>
+          <p>Run, jump, collect coins and reach the flag!</p>
+          <button id="startBtn" class="primary-btn">▶ START GAME</button>
+          <div class="control-hint">MOVE <b>← →</b> &nbsp; JUMP <b>SPACE / ↑</b></div>
+        </div>
+      </div>
+
+      <div id="pauseScreen" class="screen hidden">
+        <div class="panel compact">
+          <div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2>
+          <button id="resumeBtn" class="primary-btn">▶ RESUME</button>
+          <button id="pauseRestartBtn" class="secondary-btn">↻ RESTART LEVEL</button>
+        </div>
+      </div>
+
+      <div id="endScreen" class="screen hidden">
+        <div class="panel compact">
+          <div class="eyebrow" id="endEyebrow">ADVENTURE COMPLETE</div>
+          <h2 id="endTitle">YOU DID IT!</h2>
+          <p id="endMessage">Great work, adventurer.</p>
+          <button id="nextBtn" class="primary-btn">NEXT LEVEL →</button>
+          <button id="endRestartBtn" class="secondary-btn">↻ PLAY AGAIN</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="desktop-controls"> <span>← →</span> Move <span>SPACE / ↑</span> Jump <span>P</span> Pause</div>
+      <div class="touch-controls">
+        <button id="leftBtn" aria-label="Move left">◀</button>
+        <button id="jumpBtn" aria-label="Jump">▲</button>
+        <button id="rightBtn" aria-label="Move right">▶</button>
+      </div>
+      <button id="pauseBtn" class="pause-btn">Ⅱ PAUSE</button>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

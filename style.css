@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+  --navy: #17264b; --blue: #4ec5f1; --yellow: #ffd34e; --red: #f45b52;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  padding: 18px; color: white; font-family: 'Nunito', system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 10%, #315a9a, #14213f 65%, #10182e);
+}
+button { font: inherit; cursor: pointer; border: 0; }
+.game-shell {
+  width: min(1100px, 100%); overflow: hidden; border-radius: 22px;
+  background: #20345d; border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 24px 70px #080f23aa;
+}
+.topbar {
+  min-height: 76px; display: flex; align-items: center; gap: 22px;
+  padding: 12px 22px; background: linear-gradient(110deg,#172849,#263e6c);
+}
+.brand { font-weight: 900; letter-spacing: 1.5px; white-space: nowrap; font-size: 15px; }
+.brand-mark { color: var(--yellow); font-size: 24px; vertical-align: -2px; margin-right: 7px; }
+.hud { display: flex; justify-content: center; gap: clamp(12px,3vw,34px); flex: 1; }
+.hud div { display: grid; gap: 0; text-align: center; min-width: 48px; }
+.hud small { color: #9eb5dc; font-size: 9px; font-weight: 900; letter-spacing: 1.3px; }
+.hud strong { color: #fff; font-size: 19px; font-weight: 900; }
+.icon-btn { background: #344e7d; color: white; border-radius: 12px; width: 42px; height: 42px; font-size: 18px; }
+.game-frame { position: relative; background: #73d5f5; overflow: hidden; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 16/9; image-rendering: auto; }
+.screen {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: 18px; background: linear-gradient(90deg,rgba(10,24,54,.38),rgba(10,24,54,.15));
+}
+.hidden { display: none !important; }
+.panel {
+  width: min(440px, 94%); padding: 30px 26px; text-align: center; border-radius: 22px;
+  background: linear-gradient(145deg,rgba(25,43,81,.96),rgba(35,59,102,.96));
+  border: 1px solid rgba(255,255,255,.24); box-shadow: 0 20px 55px #10204088;
+}
+.panel.compact { width: min(390px,94%); }
+.eyebrow { color: #83dff9; font-size: 10px; font-weight: 900; letter-spacing: 2px; }
+h1 { margin: 9px 0; font-size: clamp(38px,7vw,64px); line-height: .9; font-weight: 900; letter-spacing: -2px; }
+h1 span { color: var(--yellow); }
+h2 { margin: 9px 0 12px; font-size: 42px; line-height: 1; }
+.panel p { color: #d0ddf4; margin: 12px 0 22px; }
+.primary-btn, .secondary-btn {
+  display: block; width: 100%; border-radius: 12px; padding: 14px 18px;
+  font-weight: 900; letter-spacing: .7px; transition: transform .15s, filter .15s;
+}
+.primary-btn { background: linear-gradient(#ffe477,#ffbd36); color: #53350a; box-shadow: 0 5px 0 #c78620; }
+.secondary-btn { margin-top: 12px; background: #405d91; color: white; }
+.primary-btn:hover, .secondary-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.control-hint { margin-top: 23px; color: #9db3d8; font-size: 10px; letter-spacing: 1px; font-weight: 900; }
+.control-hint b { color: white; background: #40577f; border-radius: 5px; padding: 4px 7px; }
+.bottom-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 20px; background: #172849; color: #a9bbd9; font-size: 12px; font-weight: 800;
+}
+.desktop-controls { display: flex; align-items: center; gap: 10px; }
+.desktop-controls span { background: #344d79; color: white; padding: 5px 8px; border-radius: 6px; }
+.pause-btn { color: white; background: #344e7d; padding: 9px 15px; border-radius: 9px; font-weight: 900; }
+.touch-controls { display: none; gap: 10px; }
+.touch-controls button { width: 48px; height: 42px; border-radius: 10px; color: white; background: #405d91; font-size: 18px; touch-action: none; }
+@media (max-width: 650px) {
+  body { padding: 0; display: block; background: #172849; }
+  .game-shell { border-radius: 0; min-height: 100vh; border: 0; display: flex; flex-direction: column; }
+  .topbar { padding: 10px 12px; gap: 8px; min-height: 66px; }
+  .brand { font-size: 10px; letter-spacing: .5px; }
+  .brand-mark { font-size: 18px; margin-right: 2px; }
+  .hud { gap: 8px; }
+  .hud small { font-size: 7px; }
+  .hud strong { font-size: 14px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .game-frame { margin: auto 0; }
+  .bottom-bar { padding: 10px 12px; }
+  .desktop-controls { display: none; }
+  .touch-controls { display: flex; }
+  .pause-btn { padding: 9px 11px; font-size: 11px; }
+  .panel { padding: 22px 18px; }
+}
